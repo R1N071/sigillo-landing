@@ -58,7 +58,7 @@ function counters() {
   const run = (el) => {
     const target = +el.dataset.count;
     const prefix = el.dataset.prefix || '';
-    const suffix = el.dataset.suffix || '%';
+    const suffix = el.dataset.suffix ?? '%';
     if (REDUCED) { el.textContent = prefix + target + suffix; return; }
     const t0 = performance.now();
     const dur = 1400;
@@ -75,7 +75,11 @@ function counters() {
       if (e.isIntersecting) { run(e.target); io.unobserve(e.target); }
     });
   }, { threshold: 0.6 });
-  els.forEach((el) => io.observe(el));
+  // real values ship in the HTML for crawlers; reset to zero only to animate
+  els.forEach((el) => {
+    if (!REDUCED) el.textContent = (el.dataset.prefix || '') + '0' + (el.dataset.suffix ?? '%');
+    io.observe(el);
+  });
 }
 
 // ---------- countdown ----------

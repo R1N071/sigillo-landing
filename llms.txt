@@ -1,0 +1,51 @@
+# Keplys
+
+> Keplys is the black box for autonomous machines. It seals what robots actually did into tamper-evident, signed evidence, checked against formal task models, so manufacturers and operators can meet the EU Machinery Regulation (EU) 2023/1230, which applies from 20 January 2027. Keplys is growing into a partition-tolerant coordination runtime for heterogeneous uncrewed teams.
+
+Website: https://www.keplys.com/
+Contact: founder@keplys.com
+Based in: Turin, Italy
+Founder: Francesco Rinaldi
+
+## The problem
+
+- From 20 January 2027, every machine placed on the EU market must collect evidence of interventions in its safety software and keep a five-year tracing log it can produce on a reasoned request from a national authority.
+- Annex III 1.1.9 (intervention evidence): the machine must identify its safety-critical software at all times and collect evidence of legitimate or illegitimate interventions and configuration changes.
+- Annex III 1.2.1(f) (five-year tracing log): a tracing log of interventions and safety-software versions, enabled for five years after upload, producible on a reasoned request.
+- prEN 50742, the candidate harmonised standard for 1.1.9, is still a draft, so there is no presumption of conformity yet.
+- Today's robot logs are not evidence: they are mutable (ROS bags, fleet databases and PLC records can be edited after an incident), vendor-specific (no single timeline across a mixed fleet) and scattered across robots, orchestration layers and site systems.
+
+## How Keplys works (PoPW, Proof of Physical Work)
+
+1. Ingest: an edge agent subscribes to ROS 2 topics and MCAP files, VDA 5050 and ISO 21423 fleet messages, and safety-controller events over OPC UA (software and configuration inventory, interventions, protective stops, mission events).
+2. Hash chain: each event enters a SHA-256 hash chain in deterministic CBOR. Editing one record breaks every hash after it.
+3. Hardware signing: Merkle roots are signed with a non-exportable ECDSA key in a TPM 2.0 secure element and sealed with qualified RFC 3161 timestamps.
+4. Retention: store-and-forward at the edge, then WORM object storage with five-year retention per software version.
+5. Evidence bundle: one-click export of signed events, Merkle proofs, an SBOM and a clause map to 1.1.9 and 1.2.1(f). An open-source verifier lets a notified body check it offline without trusting Keplys.
+
+Conformance: missions are modelled as Coloured Petri Nets. Guards such as "speed below the zone limit while a human is present" become checkable facts; when a run skips a required step, the deviation is flagged and pinned to the signed event that proves it.
+
+Keplys is vendor-neutral and works across mixed fleets: robot arms and cobots, AMRs, drones, humanoids and legged robots.
+
+## Readiness audits (fixed scope, fixed price, ex VAT)
+
+- Snapshot, EUR 12k, 2 weeks: 1 machine family; 1.1.9 / 1.2.1(f) gap matrix; prioritised remediation plan; documents review and 1 workshop.
+- Standard (lead offer), EUR 25k, 4 to 5 weeks: up to 3 machine families or 1 mixed-fleet site; software and safety-config register; tracing-log design with five-year retention; "reasoned request" playbook; reconstruction of 1 past cross-vendor incident.
+- Plus, EUR 40k, 6 weeks: multi-site or OEM product line; everything in Standard; 60-day PoPW pilot on up to 10 robots; sample evidence bundle for the technical file.
+- 50% of the audit fee is credited against a year-one subscription signed within 90 days.
+
+## Roadmap
+
+- Now, verification: tamper-evident evidence for the EU Machinery Regulation on factory and warehouse floors.
+- Next, coordination runtime: partition-tolerant task allocation across mixed fleets, with no single controller and no assumption that the network is up. Machines agree on work locally, keep acting when links drop, and reconcile one signed history when they reconnect.
+- Then, beyond the network: subsea, underground and space, where a dropped link is the normal case.
+- Premium module, shared world models: a common, signed picture of the environment that every machine contributes to and can verify, sold on top of the runtime rather than as a separate product.
+
+## Team
+
+- Francesco Rinaldi, founder: Italian-British engineer; Leverhulme-funded research on Coloured Petri Nets and stochastic simulation on HPC; invented IBM MQ's first distributed multi-agent system; shipped IoT and ML in the field; VC-backed CEO.
+- Recruiting a functional-safety co-founder with ISO 13849, IEC 61508 and ISO 10218 experience.
+
+## Important
+
+Keplys is not a notified body and does not perform conformity assessment, certification or legal advice. The manufacturer remains solely responsible for compliance with Regulation (EU) 2023/1230 and other applicable law.

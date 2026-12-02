@@ -1,16 +1,189 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Keplys - The black box for autonomous machines</title>
-  <meta name="description" content="Keplys seals what autonomous machines actually did into tamper-evident evidence, checked against formal task models, for the EU Machinery Regulation.">
+  <title>Keplys: the black box for autonomous machines</title>
+  <meta name="description" content="Keplys seals what robots actually did into tamper-evident, signed evidence checked against formal task models. Ready for EU Machinery Regulation 2023/1230.">
+  <link rel="canonical" href="https://www.keplys.com/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="Keplys">
+  <meta name="keywords" content="robot black box, EU Machinery Regulation 2023/1230, Annex III 1.1.9, 1.2.1(f), tracing log, tamper-evident logging, robot evidence, AMR, cobot, humanoid, drone, ROS 2, VDA 5050, ISO 21423, robot fleet coordination">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=0596ae0dd4">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="alternate" type="text/markdown" title="LLM summary" href="llms.txt">
   <meta name="theme-color" content="#0A0A0B">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Keplys - The black box for autonomous machines">
+  <meta property="og:site_name" content="Keplys">
+  <meta property="og:url" content="https://www.keplys.com/">
+  <meta property="og:title" content="Keplys: the black box for autonomous machines">
   <meta property="og:description" content="Tamper-evident, vendor-neutral evidence of what your robots actually did. Machinery Regulation (EU) 2023/1230 applies 20 January 2027.">
+  <meta property="og:image" content="https://www.keplys.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Keplys: a robot arm, AMR, drone, humanoid and quadruped in a work cell, every action sealed into a chain of evidence crystals.">
+  <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Keplys: the black box for autonomous machines">
+  <meta name="twitter:description" content="Tamper-evident, vendor-neutral evidence of what your robots actually did. Machinery Regulation (EU) 2023/1230 applies 20 January 2027.">
+  <meta name="twitter:image" content="https://www.keplys.com/assets/og-image.jpg">
+  <meta name="twitter:image:alt" content="Keplys: five machines in a work cell, every action sealed into a chain of evidence.">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.keplys.com/#org",
+   "name": "Keplys",
+   "url": "https://www.keplys.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://www.keplys.com/assets/icon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "image": "https://www.keplys.com/assets/og-image.jpg",
+   "email": "founder@keplys.com",
+   "description": "Keplys builds the evidence layer for autonomous machines: a tamper-evident black box that seals what robots did into signed, verifiable records for the EU Machinery Regulation, growing into a partition-tolerant coordination runtime for heterogeneous uncrewed teams.",
+   "foundingLocation": {
+    "@type": "Place",
+    "name": "Turin, Italy"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Turin",
+    "addressCountry": "IT"
+   },
+   "founder": {
+    "@type": "Person",
+    "name": "Francesco Rinaldi",
+    "jobTitle": "Founder"
+   },
+   "areaServed": "EU",
+   "knowsAbout": [
+    "EU Machinery Regulation 2023/1230",
+    "Annex III 1.1.9",
+    "Annex III 1.2.1(f)",
+    "robot black box",
+    "tamper-evident logging",
+    "hash chains",
+    "TPM 2.0",
+    "RFC 3161 timestamps",
+    "WORM storage",
+    "Coloured Petri Nets",
+    "formal task models",
+    "ROS 2",
+    "VDA 5050",
+    "ISO 21423",
+    "robot fleet coordination",
+    "partition-tolerant systems",
+    "uncrewed systems",
+    "shared world models"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://www.keplys.com/#website",
+   "url": "https://www.keplys.com/",
+   "name": "Keplys",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://www.keplys.com/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://www.keplys.com/#webpage",
+   "url": "https://www.keplys.com/",
+   "name": "Keplys: the black box for autonomous machines",
+   "description": "Keplys seals what robots actually did into tamper-evident, signed evidence checked against formal task models. Ready for EU Machinery Regulation 2023/1230.",
+   "isPartOf": {
+    "@id": "https://www.keplys.com/#website"
+   },
+   "about": {
+    "@id": "https://www.keplys.com/#org"
+   },
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.keplys.com/assets/og-image.jpg",
+    "width": 1200,
+    "height": 630
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "Service",
+   "@id": "https://www.keplys.com/#readiness-audit",
+   "name": "Machinery Regulation readiness audit",
+   "serviceType": "EU Machinery Regulation 2023/1230 readiness audit for robots and autonomous machines",
+   "description": "Fixed-scope, fixed-price audit mapping a robot fleet to Annex III 1.1.9 (intervention evidence) and 1.2.1(f) (five-year tracing log). 50% of the fee is credited against a year-one subscription signed within 90 days.",
+   "provider": {
+    "@id": "https://www.keplys.com/#org"
+   },
+   "areaServed": "EU",
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Snapshot",
+     "price": "12000",
+     "priceCurrency": "EUR",
+     "description": "2 weeks. 1 machine family; 1.1.9 / 1.2.1(f) gap matrix; prioritised remediation plan.",
+     "url": "https://www.keplys.com/#audits",
+     "priceSpecification": {
+      "@type": "PriceSpecification",
+      "price": "12000",
+      "priceCurrency": "EUR",
+      "valueAddedTaxIncluded": false
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Standard",
+     "price": "25000",
+     "priceCurrency": "EUR",
+     "description": "4 to 5 weeks. Up to 3 machine families or 1 mixed-fleet site; software and safety-config register; tracing-log design; reasoned-request playbook.",
+     "url": "https://www.keplys.com/#audits",
+     "priceSpecification": {
+      "@type": "PriceSpecification",
+      "price": "25000",
+      "priceCurrency": "EUR",
+      "valueAddedTaxIncluded": false
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Plus",
+     "price": "40000",
+     "priceCurrency": "EUR",
+     "description": "6 weeks. Multi-site or OEM product line; 60-day PoPW pilot on up to 10 robots; sample evidence bundle for the technical file.",
+     "url": "https://www.keplys.com/#audits",
+     "priceSpecification": {
+      "@type": "PriceSpecification",
+      "price": "40000",
+      "priceCurrency": "EUR",
+      "valueAddedTaxIncluded": false
+     }
+    }
+   ]
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://www.keplys.com/#popw",
+   "name": "Keplys PoPW (Proof of Physical Work) recorder",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Linux edge devices",
+   "description": "Edge recorder that ingests ROS 2, VDA 5050, ISO 21423 and OPC UA safety events, chains them with SHA-256 in deterministic CBOR, signs Merkle roots in a TPM 2.0 secure element with RFC 3161 timestamps, keeps them in WORM storage for five years, and exports evidence bundles verifiable offline with an open-source verifier.",
+   "publisher": {
+    "@id": "https://www.keplys.com/#org"
+   }
+  }
+ ]
+}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -46,7 +219,7 @@
     <section class="hero" id="top">
       <canvas id="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-copy">
-        <h1>Every robot<br><span class="accent">needs a black box.</span></h1>
+        <h1>Every robot <br><span class="accent">needs a black box.</span></h1>
         <p class="hero-sub">Keplys seals what your machines actually did into tamper-evident evidence, checked against formal task models.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary magnetic" href="mailto:founder@keplys.com?subject=Readiness%20audit">Book a readiness audit</a>
@@ -196,15 +369,15 @@
     <section class="stats">
       <div class="stats-grid">
         <div class="stat">
-          <span class="stat-num" data-count="87" data-suffix="%">0%</span>
+          <span class="stat-num" data-count="87" data-suffix="%">87%</span>
           <p>of robotics companies report a safe-stop system.</p>
         </div>
         <div class="stat stat-accent">
-          <span class="stat-num" data-count="6" data-suffix="%">0%</span>
+          <span class="stat-num" data-count="6" data-suffix="%">6%</span>
           <p>publish a safety page at all.</p>
         </div>
         <div class="quote-card">
-          <span class="quote-stat"><span data-count="65" data-prefix="25-">25-</span>%</span>
+          <span class="quote-stat"><span data-count="65" data-prefix="25-" data-suffix="">25-65</span>%</span>
           <blockquote>"Controls already cut liability rates 25-65%, but terms won't follow until the evidence is certified."</blockquote>
           <p class="quote-attr">Koop, In Bots We Trust 2026 - 392 US robotics companies</p>
         </div>
@@ -348,6 +521,6 @@
       }, 2500);
     });
   </script>
-  <script defer src="js/bundle.js?v=dfc162ec64"></script>
+  <script defer src="js/bundle.js?v=ae86e3003d"></script>
 </body>
 </html>
