@@ -1,4 +1,4 @@
-# Sigillo - landing page
+# Keplys - landing page
 
 The black box for autonomous machines. A tamper-evident, vendor-neutral evidence
 layer for the EU Machinery Regulation (EU) 2023/1230, applying 20 January 2027.

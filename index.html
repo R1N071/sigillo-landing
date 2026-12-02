@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8"">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sigillo - The black box for autonomous machines</title>
-  <meta name="description" content="Sigillo seals what autonomous machines actually did into tamper-evident evidence, checked against formal task models, for the EU Machinery Regulation.">
+  <title>Keplys - The black box for autonomous machines</title>
+  <meta name="description" content="Keplys seals what autonomous machines actually did into tamper-evident evidence, checked against formal task models, for the EU Machinery Regulation.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="theme-color" content="#0A0A0B">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Sigillo - The black box for autonomous machines">
+  <meta property="og:title" content="Keplys - The black box for autonomous machines">
   <meta property="og:description" content="Tamper-evident, vendor-neutral evidence of what your robots actually did. Machinery Regulation (EU) 2023/1230 applies 20 January 2027.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,21 +20,25 @@
   <div class="progress" id="progress" aria-hidden="true"></div>
 
   <header class="nav">
-    <a class="wordmark" href="#top" aria-label="Sigillo home">
-      <svg class="seal-mark" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
-        <circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="1" opacity="0.55"/>
-        <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+    <a class="wordmark" href="#top" aria-label="Keplys home">
+      <svg class="k-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="8" y1="5" x2="8" y2="27"/><line x1="8" y1="16" x2="24" y2="27"/>
+          <line x1="8" y1="16" x2="13.6" y2="12.15"/><line x1="18.2" y1="9" x2="24" y2="5"/>
+        </g>
+        <g fill="currentColor"><circle cx="8" cy="5" r="2.9"/><circle cx="8" cy="27" r="2.9"/><circle cx="8" cy="16" r="2.9"/><circle cx="24" cy="27" r="2.9"/></g>
+        <circle cx="24" cy="5" r="3.3" fill="var(--accent)"/>
       </svg>
-      SIGILLO
+      KEPLYS
     </a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#rules">The rules</a>
       <a href="#box">The box</a>
       <a href="#demo">The demo</a>
+      <a href="#roadmap">Roadmap</a>
       <a href="#audits">Audits</a>
     </nav>
-    <a class="btn btn-primary btn-nav" href="mailto:hello@sigillo-robotics.eu?subject=Readiness%20audit">Book a readiness audit</a>
+    <a class="btn btn-primary btn-nav" href="mailto:hello@keplys.com?subject=Readiness%20audit">Book a readiness audit</a>
   </header>
 
   <main>
@@ -43,9 +47,9 @@
       <canvas id="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-copy">
         <h1>Every robot<br><span class="accent">needs a black box.</span></h1>
-        <p class="hero-sub">Sigillo seals what your machines actually did into tamper-evident evidence, checked against formal task models.</p>
+        <p class="hero-sub">Keplys seals what your machines actually did into tamper-evident evidence, checked against formal task models.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary magnetic" href="mailto:hello@sigillo-robotics.eu?subject=Readiness%20audit">Book a readiness audit</a>
+          <a class="btn btn-primary magnetic" href="mailto:hello@keplys.com?subject=Readiness%20audit">Book a readiness audit</a>
           <a class="btn btn-ghost magnetic" href="#demo">Try the tamper demo</a>
         </div>
       </div>
@@ -207,7 +211,43 @@
       </div>
     </section>
 
-    <!-- 9 · AUDITS / PRICING -->
+    <!-- 9 · ROADMAP / WHERE KEPLYS GOES -->
+    <section class="horizon" id="roadmap">
+      <div class="horizon-copy">
+        <h2 class="section-h">Evidence first. Then the runtime that keeps teams working.</h2>
+        <p>The edge layer that seals what each machine did is the layer machines need to coordinate. Keplys grows into a partition-tolerant coordination runtime for heterogeneous uncrewed teams: arms, AMRs, drones, humanoids and legged robots agree on work locally, keep acting when links drop, and reconcile one signed history when they reconnect.</p>
+      </div>
+      <div class="roadmap">
+        <div class="road-step road-now">
+          <p class="road-when mono">01 · Now</p>
+          <div>
+            <h3>Verification</h3>
+            <p>Tamper-evident evidence of what machines did, checked against formal task models, for the EU Machinery Regulation on factory and warehouse floors.</p>
+          </div>
+        </div>
+        <div class="road-step">
+          <p class="road-when mono">02 · Next</p>
+          <div>
+            <h3>Coordination runtime</h3>
+            <p>Partition-tolerant task allocation across mixed fleets. No single controller, and no assumption that the network is up.</p>
+          </div>
+        </div>
+        <div class="road-step">
+          <p class="road-when mono">03 · Then</p>
+          <div>
+            <h3>Beyond the network</h3>
+            <p>Subsea, underground and space: places where a dropped link is the normal case, not the failure.</p>
+          </div>
+        </div>
+        <div class="road-module">
+          <p class="road-when mono">Premium module</p>
+          <h3>Shared world models</h3>
+          <p>A common, signed picture of the environment that every machine contributes to and can verify. Sold on top of the runtime, not as a separate product.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · AUDITS / PRICING -->
     <section class="pricing" id="audits">
       <p class="eyebrow mono">Machinery Regulation readiness</p>
       <h2 class="section-h">Start with a readiness audit.</h2>
@@ -222,7 +262,7 @@
             <li>Prioritised remediation plan</li>
             <li>Documents review + 1 workshop</li>
           </ul>
-          <a class="btn btn-ghost" href="mailto:hello@sigillo-robotics.eu?subject=Snapshot%20audit">Book a readiness audit</a>
+          <a class="btn btn-ghost" href="mailto:hello@keplys.com?subject=Snapshot%20audit">Book a readiness audit</a>
         </article>
         <article class="tier tier-lead">
           <p class="tier-pill mono">Lead offer</p>
@@ -235,7 +275,7 @@
             <li>"Reasoned request" playbook</li>
             <li>Reconstruction of 1 past cross-vendor incident</li>
           </ul>
-          <a class="btn btn-primary" href="mailto:hello@sigillo-robotics.eu?subject=Standard%20audit">Book a readiness audit</a>
+          <a class="btn btn-primary" href="mailto:hello@keplys.com?subject=Standard%20audit">Book a readiness audit</a>
         </article>
         <article class="tier">
           <h3>Plus</h3>
@@ -246,16 +286,16 @@
             <li>60-day PoPW pilot on up to 10 robots</li>
             <li>Sample evidence bundle for the technical file</li>
           </ul>
-          <a class="btn btn-ghost" href="mailto:hello@sigillo-robotics.eu?subject=Plus%20audit">Book a readiness audit</a>
+          <a class="btn btn-ghost" href="mailto:hello@keplys.com?subject=Plus%20audit">Book a readiness audit</a>
         </article>
       </div>
-      <p class="pricing-note mono">Sigillo is not a notified body and does not perform conformity assessment, certification or legal advice.</p>
+      <p class="pricing-note mono">Keplys is not a notified body and does not perform conformity assessment, certification or legal advice.</p>
     </section>
 
-    <!-- 10 · FOUNDER -->
+    <!-- 11 · FOUNDER -->
     <section class="founder">
       <h2 class="section-h">Built on formal methods, not dashboards.</h2>
-      <p class="founder-copy">Sigillo is founded by Francesco Rinaldi, an Italian-British engineer based in the EU's machinery heartland, now recruiting a functional-safety co-founder with ISO 13849, IEC 61508 and ISO 10218 depth.</p>
+      <p class="founder-copy">Keplys is founded by Francesco Rinaldi, an Italian-British engineer based in the EU's machinery heartland, now recruiting a functional-safety co-founder with ISO 13849, IEC 61508 and ISO 10218 depth.</p>
       <div class="facts">
         <div class="fact">
           <p class="fact-k mono">Research</p>
@@ -272,37 +312,37 @@
       </div>
     </section>
 
-    <!-- 11 · FINAL CTA -->
+    <!-- 12 · FINAL CTA -->
     <section class="cta-final" id="contact">
       <h2>The seal is set for 20 January.</h2>
       <p class="cta-sub">Be ready before the first reasoned request arrives. Thirty minutes, no slideware: we map your fleet to 1.1.9 and 1.2.1(f) and tell you exactly what to log.</p>
-      <a class="btn btn-primary btn-large magnetic" href="mailto:hello@sigillo-robotics.eu?subject=Readiness%20audit">Book a readiness audit</a>
+      <a class="btn btn-primary btn-large magnetic" href="mailto:hello@keplys.com?subject=Readiness%20audit">Book a readiness audit</a>
       <p class="mono cta-count" id="cta-count">55 days to go</p>
     </section>
   </main>
 
   <footer>
     <div class="foot-row">
-      <p class="foot-word mono">SIGILLO <span class="foot-sep">·</span> EVIDENCE LAYER FOR AUTONOMOUS MACHINES</p>
+      <p class="foot-word mono">KEPLYS <span class="foot-sep">·</span> EVIDENCE AND COORDINATION FOR UNCREWED TEAMS</p>
       <p class="foot-meta mono">Turin, Italy</p>
     </div>
-    <p class="foot-legal">Sigillo is a working name. PoPW, Proof of Physical Work, is the product protocol. Sigillo is not a notified body and does not perform conformity assessment, certification or legal advice. The manufacturer remains solely responsible for compliance with Regulation (EU) 2023/1230 and other applicable law.</p>
+    <p class="foot-legal">PoPW, Proof of Physical Work, is the product protocol. Keplys is not a notified body and does not perform conformity assessment, certification or legal advice. The manufacturer remains solely responsible for compliance with Regulation (EU) 2023/1230 and other applicable law.</p>
   </footer>
 
   <script>
-    window.__sigilloError = '';
+    window.__keplysError = '';
     window.addEventListener('error', function (e) {
-      window.__sigilloError = (e.message || '') + ' @ ' + String(e.filename || '').split('/').pop() + ':' + (e.lineno || 0);
+      window.__keplysError = (e.message || '') + ' @ ' + String(e.filename || '').split('/').pop() + ':' + (e.lineno || 0);
     });
     window.addEventListener('unhandledrejection', function (e) {
-      window.__sigilloError = 'promise: ' + String((e.reason && e.reason.message) || e.reason);
+      window.__keplysError = 'promise: ' + String((e.reason && e.reason.message) || e.reason);
     });
     window.addEventListener('load', function () {
       setTimeout(function () {
-        if (window.__sigilloBooted) return;
+        if (window.__keplysBooted) return;
         var d = document.createElement('div');
         d.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:9999;padding:12px 16px;background:#2b0f11;border:1px solid #8E2E32;color:#ffb4b6;font:12px/1.6 ui-monospace,monospace;border-radius:4px;max-width:62ch';
-        d.textContent = 'Sigillo: page scripts did not start. ' + (window.__sigilloError ? 'Error: ' + window.__sigilloError : 'Serve this folder with "python3 -m http.server" or reload the page.');
+        d.textContent = 'Keplys: page scripts did not start. ' + (window.__keplysError ? 'Error: ' + window.__keplysError : 'Serve this folder with "python3 -m http.server" or reload the page.');
         document.body.appendChild(d);
       }, 2500);
     });

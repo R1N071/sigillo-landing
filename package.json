@@ -1,8 +1,8 @@
 {
-  "name": "sigillo-landing",
+  "name": "keplys-landing",
   "version": "1.0.0",
   "private": true,
-  "description": "Sigillo - the black box for autonomous machines. Landing page.",
+  "description": "Keplys - the black box for autonomous machines. Landing page.",
   "scripts": {
     "build": "esbuild js/main.js --bundle --format=iife --minify --outfile=js/bundle.js",
     "dev": "python3 -m http.server 4173",

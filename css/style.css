@@ -1,5 +1,5 @@
 /* ============================================================
-   SIGILLO - evidence layer for autonomous machines
+   KEPLYS - evidence layer for autonomous machines
    Design system:
    - one accent: sealing-wax crimson (#E5484D family)
    - one radius rule: panels and controls 2px sharp, status chips pill
@@ -67,7 +67,7 @@ body {
   color: var(--text); text-decoration: none;
   font-stretch: 110%;
 }
-.seal-mark { width: 20px; height: 20px; color: var(--accent); }
+.k-mark { width: 22px; height: 22px; color: var(--text); flex: none; }
 .nav-links { margin-left: auto; display: flex; gap: 28px; }
 .nav-links a {
   color: var(--text-dim); text-decoration: none; font-size: 14px; font-weight: 500;
@@ -624,4 +624,36 @@ footer {
   .hero h1, .hero-sub, .hero-ctas { animation: none; }
   .step { opacity: 1; }
   .progress { display: none; }
+}
+
+/* ============================================================
+   ROADMAP · where Keplys goes
+   ============================================================ */
+.horizon {
+  padding: clamp(80px, 11vh, 140px) var(--pad-x);
+  border-top: 1px solid var(--line-soft);
+  display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+.horizon-copy { position: sticky; top: 110px; }
+.horizon-copy p { color: var(--text-dim); line-height: 1.65; max-width: 52ch; margin-top: 22px; }
+.road-step {
+  display: grid; grid-template-columns: 120px 1fr; gap: 20px;
+  padding: 26px 0; border-top: 1px solid var(--line);
+}
+.road-when { color: var(--text-faint); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; padding-top: 5px; }
+.road-step h3, .road-module h3 { font-size: clamp(20px, 2vw, 24px); font-weight: 700; font-stretch: 106%; margin-bottom: 10px; }
+.road-step p:not(.road-when), .road-module p:not(.road-when) { color: var(--text-dim); line-height: 1.6; max-width: 52ch; }
+.road-now { border-top: 2px solid var(--accent); }
+.road-now .road-when { color: var(--accent-bright); }
+.road-module {
+  margin-top: 18px; padding: 26px 28px;
+  border: 1px solid var(--accent-deep);
+  background: color-mix(in srgb, var(--accent) 6%, var(--bg));
+}
+.road-module .road-when { color: var(--accent-bright); margin-bottom: 12px; padding-top: 0; }
+@media (max-width: 900px) {
+  .horizon { grid-template-columns: 1fr; }
+  .horizon-copy { position: static; }
+  .road-step { grid-template-columns: 1fr; gap: 8px; }
 }

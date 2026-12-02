@@ -1,4 +1,4 @@
-// Sigillo landing: entrance motion, scroll reveals, counters,
+// Keplys landing: entrance motion, scroll reveals, counters,
 // the countdown to 20 January 2027, and module init.
 import { animate, inView, scroll } from 'motion';
 import { initWitness } from './witness.js';
@@ -33,7 +33,7 @@ function progressBar() {
 function reveals() {
   if (REDUCED) return;
   const els = [...document.querySelectorAll(
-    '.clause, .ledger-row, .tier, .stat, .fact, .quote-card, .demo-shell, .section-h'
+    '.clause, .ledger-row, .tier, .stat, .fact, .quote-card, .demo-shell, .section-h, .road-step, .road-module'
   )];
   const shown = new Set();
   const show = (el) => {
@@ -141,7 +141,7 @@ let explodeHandle = null;
 function switchTo2D(reason) {
   if (using2D) return;
   using2D = true;
-  console.warn('[sigillo] 2D renderer active:', reason);
+  console.warn('[keplys] 2D renderer active:', reason);
   document.documentElement.setAttribute('data-renderer', '2d');
   try { if (explodeHandle) explodeHandle.dispose(); } catch {}
   try {
@@ -150,7 +150,7 @@ function switchTo2D(reason) {
       document.getElementById('explode-canvas'),
       document.getElementById('layer-chips')
     );
-  } catch (e) { console.error('[sigillo] fallback explode', e); }
+  } catch (e) { console.error('[keplys] fallback explode', e); }
 }
 
 function bootScenes() {
@@ -159,7 +159,7 @@ function bootScenes() {
 
   const force2D = new URLSearchParams(location.search).get('renderer') === '2d';
   if (force2D || !webglAvailable()) {
-    if (!force2D) console.warn('[sigillo] webgl unavailable');
+    if (!force2D) console.warn('[keplys] webgl unavailable');
     switchTo2D(force2D ? 'forced by URL' : 'webgl unavailable');
     return;
   }
@@ -172,7 +172,7 @@ function bootScenes() {
     );
     document.documentElement.setAttribute('data-renderer', 'webgl');
   } catch (e) {
-    console.error('[sigillo] webgl init failed', e);
+    console.error('[keplys] webgl init failed', e);
     switchTo2D('webgl init failed');
   }
 }
@@ -188,11 +188,11 @@ function webglAvailable() {
 }
 
 function safe(label, fn) {
-  try { fn(); } catch (e) { console.error('[sigillo]', label, e); }
+  try { fn(); } catch (e) { console.error('[keplys]', label, e); }
 }
 
 function boot() {
-  window.__sigilloBooted = true;
+  window.__keplysBooted = true;
   safe('progress', () => progressBar());
   safe('reveals', () => reveals());
   safe('heroSafety', () => heroSafety());
