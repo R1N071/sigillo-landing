@@ -554,7 +554,8 @@ section { position: relative; }
 /* ---------- footer ---------- */
 footer {
   border-top: 1px solid var(--line);
-  padding: 34px var(--pad-x) 40px;
+  padding: 34px var(--pad-x) 0;
+  overflow: hidden;
 }
 .foot-row {
   display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;
@@ -657,3 +658,34 @@ footer {
   .horizon-copy { position: static; }
   .road-step { grid-template-columns: 1fr; gap: 8px; }
 }
+
+/* giant footer wordmark: crimson extrusion that leans away from the cursor */
+.foot-giant {
+  --sx: 0.9px; --sy: 0.9px; --grow: 0;
+  margin: clamp(24px, 4vw, 60px) calc(var(--pad-x) * -1) 0;
+  padding-top: 0.2em;       /* room for the glow above the letters */
+  height: 1em;              /* crop the baseline into the page edge */
+  font-size: 20vw;          /* refined to the exact width by main.js */
+  line-height: 0.86;
+  overflow: hidden;
+  user-select: none; pointer-events: none;
+}
+.foot-giant span {
+  display: block; width: max-content; margin: 0 auto;
+  font-weight: 900; font-stretch: 125%; letter-spacing: -0.02em;
+  color: var(--text);
+  text-shadow:
+    calc(var(--sx) * 1 * var(--grow)) calc(var(--sy) * 1 * var(--grow)) 0 #ff6369,
+    calc(var(--sx) * 2 * var(--grow)) calc(var(--sy) * 2 * var(--grow)) 0 #f2575d,
+    calc(var(--sx) * 3 * var(--grow)) calc(var(--sy) * 3 * var(--grow)) 0 #e5484d,
+    calc(var(--sx) * 4 * var(--grow)) calc(var(--sy) * 4 * var(--grow)) 0 #d43f44,
+    calc(var(--sx) * 5 * var(--grow)) calc(var(--sy) * 5 * var(--grow)) 0 #c2373c,
+    calc(var(--sx) * 6 * var(--grow)) calc(var(--sy) * 6 * var(--grow)) 0 #ae3035,
+    calc(var(--sx) * 7 * var(--grow)) calc(var(--sy) * 7 * var(--grow)) 0 #9a2a2f,
+    calc(var(--sx) * 8 * var(--grow)) calc(var(--sy) * 8 * var(--grow)) 0 #862428,
+    calc(var(--sx) * 9 * var(--grow)) calc(var(--sy) * 9 * var(--grow)) 0 #711e22,
+    calc(var(--sx) * 10 * var(--grow)) calc(var(--sy) * 10 * var(--grow)) 0 #5c181c,
+    calc(var(--sx) * 12 * var(--grow)) calc(var(--sy) * 12 * var(--grow)) 0.12em rgba(229, 72, 77, 0.45),
+    0 0 0.35em rgba(229, 72, 77, calc(0.28 * var(--grow)));
+}
+

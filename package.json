@@ -4,7 +4,7 @@
   "private": true,
   "description": "Keplys - the black box for autonomous machines. Landing page.",
   "scripts": {
-    "build": "esbuild js/main.js --bundle --format=iife --minify --outfile=js/bundle.js",
+    "build": "esbuild js/main.js --bundle --format=iife --minify --outfile=js/bundle.js && node scripts/stamp.mjs",
     "dev": "python3 -m http.server 4173",
     "watch": "esbuild js/main.js --bundle --format=iife --outfile=js/bundle.js --watch"
   },

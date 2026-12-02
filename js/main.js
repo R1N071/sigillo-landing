@@ -187,6 +187,51 @@ function webglAvailable() {
   }
 }
 
+// ---------- giant footer wordmark ----------
+// fit KEPLYS to the full width; the crimson extrusion grows in on reveal and
+// leans away from the cursor, as if the pointer were the light source
+function giantWordmark() {
+  const wrap = document.getElementById('foot-giant');
+  if (!wrap) return;
+  const word = wrap.firstElementChild;
+  const fit = () => {
+    wrap.style.fontSize = '100px';
+    const target = wrap.clientWidth * 0.97;
+    wrap.style.fontSize = `${(100 * target) / word.getBoundingClientRect().width}px`;
+  };
+  fit();
+  document.fonts?.ready.then(fit);
+  new ResizeObserver(fit).observe(wrap.parentElement);
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) { wrap.style.setProperty('--grow', '1'); return; }
+  let grow = 0, growT = 0, sx = 0.9, sy = 0.9, tsx = 0.9, tsy = 0.9, visible = false, raf = 0;
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible) { growT = 1; tick(); }
+  }, { threshold: 0.15 }).observe(wrap);
+  addEventListener('pointermove', (e) => {
+    if (!visible) return;
+    const r = word.getBoundingClientRect();
+    const dx = r.left + r.width / 2 - e.clientX, dy = r.top + r.height / 2 - e.clientY;
+    const len = Math.hypot(dx, dy) || 1;
+    tsx = (dx / len) * 1.3; tsy = (dy / len) * 1.3;
+    tick();
+  }, { passive: true });
+  function tick() {
+    if (raf) return;
+    raf = requestAnimationFrame(function step() {
+      grow += (growT - grow) * 0.06;
+      sx += (tsx - sx) * 0.1; sy += (tsy - sy) * 0.1;
+      wrap.style.setProperty('--grow', grow.toFixed(3));
+      wrap.style.setProperty('--sx', `${sx.toFixed(3)}px`);
+      wrap.style.setProperty('--sy', `${sy.toFixed(3)}px`);
+      const settled = Math.abs(growT - grow) < 0.002 && Math.abs(tsx - sx) < 0.002 && Math.abs(tsy - sy) < 0.002;
+      raf = settled || !visible ? 0 : requestAnimationFrame(step);
+    });
+  }
+}
+
 function safe(label, fn) {
   try { fn(); } catch (e) { console.error('[keplys]', label, e); }
 }
@@ -199,6 +244,7 @@ function boot() {
   safe('counters', () => counters());
   safe('countdown', () => countdown());
   safe('magnetic', () => magnetic());
+  safe('giantWordmark', () => giantWordmark());
 
   safe('scenes', () => bootScenes());
 
